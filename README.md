@@ -1,112 +1,90 @@
-# Wan 2.2 + LTX-2.5 على RunPod: فيديو AI بلا credits
+# Make AI videos with Wan 2.2 and LTX-2.5 on RunPod
 
-**دليل خطوة بخطوة، بالعربي والإنكليزي · Step-by-step guide, Arabic and English**
+**The full guide is now at [iqan.io/g/wan](https://iqan.io/g/wan), in Arabic and English.** It's easier to read on a phone, and it's the version I keep up to date.
 
-From the reel by [@alihaidar.dev](https://www.instagram.com/alihaidar.dev/). Written from the setup we
-ran on 2026-11-18/19. Prices change; check them on runpod.io before you start.
+<div dir="rtl">
+
+**الدليل الكامل صار عـ [iqan.io/g/wan](https://iqan.io/g/wan)، بالعربي والإنكليزي.** أسهل للقراءة عالتلفون، وهونيك بحدّثو.
+
+</div>
+
+Rent a strong graphics card by the hour and run a free video model on it. You pay for the time you use, not for each clip. This page is the short version.
+
+> We ran this setup in November 2026. RunPod has changed some screens since, so the steps were rewritten on 25 December 2026 from its current instructions. We haven't run the new version from start to finish, so a button may look different.
 
 ---
 
 ## بالعربي
 
-### شو هو هيدا؟
+<div dir="rtl">
 
-بدل ما تدفع ع كل فيديو (credits)، بتستأجر كرت شاشة قوي بالساعة وبتشغّل عليه موديلات فيديو
-**open weight** ببلاش:
+استأجر كرت شاشة قوي بالساعة، وشغّل عليه موديل فيديو ببلاش. بتدفع عالوقت يلّي بتستعملو، مش عكل فيديو.
 
-- **Wan 2.2** من علي بابا (رخصة Apache 2.0: مسموح لأي استعمال، حتى شغل الزباين)
-- **LTX-2.5** من Lightricks (ببلاش للشركات اللي مدخولها أقل من 10 مليون دولار بالسنة)
+**قدّي بيكلّف؟**
 
-### قديش بيكلّف؟
+- **كرت الشاشة:** ١٫٣٩ دولار بالساعة لـRTX 5090، بس وقت يكون شغّال.
+- **التخزين:** ٩ دولار بالشهر لـ١٠٠ جيغا. بتضلّ تدفعن لتمحيه، حتى لو الكرت مطفي.
+- **الفيديو الواحد:** شي دقيقتين لفيديو ٥ ثواني لمّا جرّبناه.
 
-| شو | السعر |
-| --- | --- |
-| كرت RTX 5090 (32 GB) على RunPod | **$1.39 بالساعة** وهو شغّال |
-| تخزين (network volume) 100–200 GB للموديلات | تقريباً $7–14 بالشهر |
-| فيديو 5 ثواني بـ Wan 2.2 14B | تقريباً دقيقتين → 20 فيديو وأكتر بالساعة |
-| فيديو 5 ثواني بـ LTX-2.5 (مع صوت) | تقريباً 20 ثانية |
+**الخطوات**
 
-⚠️ **وقّف الـpod لما تخلّص.** الـpod بيحسب عليك ع الساعة حتى لو قاعد ما عم يعمل شي.
+1. **الحساب:** اعمل حساب على [RunPod](https://www.runpod.io) وحطّ فيه ١٠ دولار أو أكتر.
+2. **التخزين:** افتح **Storage** ونقّي **New Network Volume**. نقّي data center فيه RTX 5090، وخلّيه **Standard**، وحطّ الحجم ١٠٠ جيغا.
+3. **الجهاز:** افتح **Pods** ونقّي **Deploy**. نقّي التخزين تبعك، وبعدا **RTX 5090** والـ[template الرسمي تبع ComfyUI](https://console.runpod.io/hub/template/comfyui?id=cw3nka7d08).
+4. **كلمة السر:** نقّي **Edit Template**، وافتح **Environment Variables**، وحطّ لـ`COMFYUI_PASSWORD` كلمة سر من ١٢ حرف أو أكتر. بلاها ComfyUI ما بيفتح. بعدا نقّي **Deploy On-Demand**.
+5. **افتح ComfyUI:** نقّي **Connect**، وبعدا الزرّ تبع port **8188**. حطّ أي username، وكلمة السر تبعك. أوّل مرّة ممكن ياخد لـ٣٠ دقيقة ليفتح.
+6. **نزّل الموديل:** افتح **Templates** ونقّي **Wan 2.2 14B Text to Video**. كبوس **Download to Pod**، مش **Download** العادية، لأنو بتنزّل ٣٨ جيغا عكمبيوترك إنت.
+7. **اعمل فيديو:** حطّ الـwidth ‏720 والـheight ‏1280، وشغّل `enable_turbo_mode`، وحطّ prompt، وكبوس **Run**.
+8. **نزّل الفيديو** من **Assets**، وبعدا ارجع عـ**Pods** وكبوس **Stop**.
 
-### بشو منيح وبشو لأ
+⚠️ **ما تنسى توقّف الـpod.** إذا نسيت، بتضلّ تدفع حقّ الكرت حتى لو ما عم يعمل شي. وإذا خلصت نهائياً، امحي الـpod وبعدا التخزين.
 
-- ممتاز: منتجات، أكل، أماكن، طبيعة، b-roll، مسودات إعلانات، خلفيات للمواقع
-- أضعف: الوجوه من قريب (بتتغيّر). للقطات وجوه، بعد Kling أو Veo أحسن
+**بدّك صوت كمان؟** زيد LTX-2.5. بدّو ١٥٠ جيغا تخزين، وتوافق عالشروط على [Hugging Face](https://huggingface.co/Lightricks/LTX-2.5)، وtoken نوعو **Read**. الحجم للفيديو بالطول: 704 × 1280. الخطوات بـ[الدليل الكامل](https://iqan.io/g/wan).
 
-### الخطوات
-
-1. **حساب:** اعمل حساب على runpod.io وحط $10–25 رصيد.
-2. **تخزين:** Storage ← New Network Volume ← 100–200 GB، بمركز بيانات فيه RTX 5090 (مثلاً EU-RO-1).
-3. **Pod:** Pods ← Deploy ← RTX 5090 ← template اسمو **ComfyUI - CUDA 13.0** (الرسمي). ركّب الـvolume
-   على `/workspace` وافتح port 8188. Deploy.
-4. **افتح ComfyUI:** Connect ← HTTP 8188. حدّث ComfyUI لآخر نسخة (LTX-2.5 بدو ComfyUI جديد).
-5. **Templates:** بـ ComfyUI: Workflow ← Browse Templates ← Video، واختار:
-   - Wan 2.2 14B Text to Video (شغّل الـLightning LoRA تبع 4 steps للسرعة)
-   - LTX-2.5 Text to Video
-   كبوس **Download** ع الموديلات الناقصة. بينحفظوا ع الـvolume مرة وحدة.
-   LTX-2.5 بدو حساب Hugging Face ببلاش: اقبل الرخصة على huggingface.co/Lightricks/LTX-2.5 أول.
-6. **عامودي للريلز:** width 720 و height 1280.
-7. **Prompt:** اوصف اللقطة، حركة الكاميرا والضو. مثلاً:
-   *"Slow-motion coffee pouring into a ceramic cup, morning window light, steam, shallow depth of field"*.
-   حط بالـqueue قد ما بدك.
-8. **نزّل** الفيديوهات من الـoutput، وبعدين **Stop** للـpod (مش Terminate).
+</div>
 
 ---
 
 ## English
 
-### What this is
+**What it costs**
 
-Instead of paying per clip, rent a strong GPU by the hour and run **open-weight** video models on it:
+- **The graphics card:** $1.39 an hour for an RTX 5090, only while it's on.
+- **Storage:** $9 a month for 100 GB. You pay for it until you delete it, even with the card off.
+- **A clip:** about 2 minutes for 5 seconds of video when we ran it.
 
-- **Wan 2.2** by Alibaba (Apache 2.0: any use, including client work)
-- **LTX-2.5** by Lightricks (free for companies under $10M annual revenue)
+**Steps**
 
-### Cost (checked 2026-11-18)
+1. **Account:** sign up at [RunPod](https://www.runpod.io) and add at least $10 of credit.
+2. **Storage:** open **Storage** and choose **New Network Volume**. Pick a data center that has the RTX 5090, choose **Standard**, and set the size to 100 GB.
+3. **Machine:** open **Pods** and choose **Deploy**. Pick your storage, then **RTX 5090** and the official [ComfyUI template](https://console.runpod.io/hub/template/comfyui?id=cw3nka7d08).
+4. **Password:** choose **Edit Template**, open **Environment Variables**, and set `COMFYUI_PASSWORD` to a password of 12 characters or more. Without it, ComfyUI won't start. Then choose **Deploy On-Demand**.
+5. **Open ComfyUI:** choose **Connect**, then the button for port **8188**. Type any username, and your password. The first start can take up to 30 minutes.
+6. **Download the model:** open **Templates** and choose **Wan 2.2 14B Text to Video**. Press **Download to Pod**, not the plain **Download** button, which saves 38 GB to your own computer.
+7. **Make a video:** set the width to 720 and the height to 1280, turn on `enable_turbo_mode`, paste a prompt and press **Run**.
+8. **Save it** from **Assets**, then go back to **Pods** and press **Stop**.
 
-| Item | Price |
-| --- | --- |
-| RTX 5090 (32 GB) pod, Secure Cloud | **$1.39/hour while it's on** |
-| 100–200 GB network volume for the models | about $7–14/month |
-| Wan 2.2 14B, 5 s clip at 720×1280 | about 2 min → 20+ clips/hour |
-| LTX-2.5, 5 s clip with sound | about 20 s once loaded |
+⚠️ **Don't forget to stop the pod.** If you do, you keep paying for the card, even when it's doing nothing. When you're finished for good, delete the pod, then the storage.
 
-⚠️ **Stop the pod when you're done.** An idle pod bills the same as a busy one.
+**Want sound too?** Add LTX-2.5. It needs 150 GB of storage, its terms accepted on [Hugging Face](https://huggingface.co/Lightricks/LTX-2.5), and a **Read** token. The size for an upright video is 704 × 1280. The steps are in the [full guide](https://iqan.io/g/wan).
 
-### Honest limits
+A prompt to try:
 
-- Great for products, food, places, nature, abstract loops, b-roll, ad drafts, website hero loops.
-- Weaker on close-ups of real faces (they drift). Use Kling or Veo for those shots.
+```text
+Slow-motion coffee pouring into a ceramic cup, morning window light, steam rising, shallow depth of field, the camera slowly moves closer.
+```
 
-### Steps
+**Good to know**
 
-1. **Account:** sign up at runpod.io and add $10–25 of credit.
-2. **Storage:** Storage → New Network Volume → 100–200 GB, in a data centre that has RTX 5090
-   (EU-RO-1 had them).
-3. **Pod:** Pods → Deploy → RTX 5090 → template **"ComfyUI - CUDA 13.0"** (official). Attach the volume
-   at `/workspace`, expose port 8188, Deploy.
-4. **Open ComfyUI:** Connect → HTTP 8188. Update ComfyUI to the latest version (LTX-2.5 needs a recent
-   ComfyUI).
-5. **Templates:** Workflow → Browse Templates → Video:
-   - "Wan 2.2 14B Text to Video" (turn on the 4-step Lightning LoRA for speed)
-   - "LTX-2.5 Text to Video"
-   Click **Download** on the missing models; they save to your volume once. LTX-2.5 needs a free
-   Hugging Face account: accept the licence at huggingface.co/Lightricks/LTX-2.5 first.
-6. **Vertical:** width 720, height 1280 for Reels/TikTok/Shorts.
-7. **Prompt:** describe the shot, the camera move and the light, e.g. *"Slow-motion coffee pouring into a
-   ceramic cup, morning window light, steam, shallow depth of field"*. Queue as many as you like.
-8. **Download** the clips from the output, then **Stop** the pod (not Terminate).
+- It's good at products, food, places, nature and backgrounds. Faces up close often change during the clip.
+- Wan 2.2 is free for any use, including client work. LTX-2.5 is free for companies that make less than $10 million a year.
+- Keep the password and the token to yourself.
 
-### Next level
+---
 
-- Upscale to 1080p with SeedVR2 and smooth Wan's 16 fps with RIFE (both are ComfyUI nodes).
-- Queue 50 prompts before bed and pick the best in the morning.
+Wan is made by Alibaba and LTX by Lightricks. This guide isn't affiliated with them, RunPod or ComfyUI. Check [RunPod's prices](https://www.runpod.io/pricing) before you start.
 
-### Links
-
-- Wan 2.2: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B
-- LTX-2.5: https://huggingface.co/Lightricks/LTX-2.5
-- RunPod pricing: https://www.runpod.io/pricing
+Made by [@alihaidar.dev](https://www.instagram.com/alihaidar.dev/).
 
 ---
 
@@ -114,7 +92,7 @@ Instead of paying per clip, rent a strong GPU by the hour and run **open-weight*
 
 - ⭐ Star this repo if it helped, so more people find it.
 - Follow [@alihaidar.dev](https://www.instagram.com/alihaidar.dev/) on Instagram or [TikTok](https://www.tiktok.com/@alihaidar.dev) for the next free guide.
-- All my free guides: [github.com/alihaidar2950](https://github.com/alihaidar2950?tab=repositories)
+- All my free guides: [iqan.io/guides](https://iqan.io/guides) and [github.com/alihaidar2950](https://github.com/alihaidar2950?tab=repositories)
 
 <div dir="rtl">
 
